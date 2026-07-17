@@ -1,1 +1,19 @@
+version: "3.9"
 
+services:
+
+  postgres:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: roysa
+      POSTGRES_PASSWORD: roysa123
+      POSTGRES_DB: roysa_ai
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6379:6379"
