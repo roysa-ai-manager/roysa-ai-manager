@@ -1,1 +1,32 @@
+# Environment
+.env
+.env.*
 
+# Node
+node_modules/
+
+# Logs
+*.log
+
+# Docker
+docker-data/
+
+# n8n
+.n8n/
+
+# Laravel
+vendor/
+bootstrap/cache/*
+storage/*.key
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
