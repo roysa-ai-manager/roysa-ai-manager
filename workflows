@@ -1,1 +1,12 @@
+workflows/
 
+01-woocommerce/
+02-chatgpt/
+03-telegram/
+04-instagram/
+05-orders/
+06-crm/
+07-dashboard/
+08-reports/
+09-inventory/
+10-utils/
