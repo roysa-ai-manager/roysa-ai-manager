@@ -4,16 +4,69 @@ services:
 
   postgres:
     image: postgres:16
-    restart: always
+    container_name: roysa-postgres
+    restart: unless-stopped
+
     environment:
+      POSTGRES_DB: roysa_ai
       POSTGRES_USER: roysa
       POSTGRES_PASSWORD: roysa123
-      POSTGRES_DB: roysa_ai
+
     ports:
       - "5432:5432"
 
+    volumes:
+      - ./docker/postgres:/var/lib/postgresql/data
+
+####################################################
+
   redis:
-    image: redis:7
-    restart: always
+    image: redis:7-alpine
+    container_name: roysa-redis
+
+    restart: unless-stopped
+
     ports:
       - "6379:6379"
+
+####################################################
+
+  n8n:
+
+    image: docker.n8n.io/n8nio/n8n
+
+    container_name: roysa-n8n
+
+    restart: unless-stopped
+
+    ports:
+
+      - "5678:5678"
+
+    environment:
+
+      DB_TYPE: postgresdb
+
+      DB_POSTGRESDB_HOST: postgres
+
+      DB_POSTGRESDB_DATABASE: roysa_ai
+
+      DB_POSTGRESDB_USER: roysa
+
+      DB_POSTGRESDB_PASSWORD: roysa123
+
+      N8N_HOST: localhost
+
+      N8N_PORT: 5678
+
+      WEBHOOK_URL: http://localhost:5678/
+
+    depends_on:
+
+      - postgres
+
+      - redis
+
+    volumes:
+
+      - ./docker/n8n:/home/node/.n8n
